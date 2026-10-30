@@ -3,6 +3,8 @@
 ## 📖 Overview
 This repository contains an end-to-end, explainable AI pipeline for screening arsenicosis. It moves beyond traditional "black-box" binary classifications by combining a Convolutional Neural Network (CNN) with Explainable AI (XAI) techniques and ontology-guided reasoning. The final output is a clinically grounded report that provides evidence, explanation, and actionable insights for healthcare professionals.
 
+![Arsenicosis Project Overview](Arsenicosis.png)
+
 ## 🚨 Problem Statement
 Chronic arsenic exposure through contaminated groundwater affects 20–40 million people in Bangladesh, initially appearing as skin lesions before progressing toward cancer. Existing CNN screening tools output only a binary affected/healthy label, offering no clinically interpretable reasoning behind the prediction. 
 
@@ -55,6 +57,11 @@ Our pipeline links three components to turn a binary label into an explainable, 
 *   **F1-Score:** 0.935
 *   **Grad-CAM Faithfulness (IoU):** Mean IoU = 0.144 (Best overlap: 0.502 on high-confidence cases).
 *   **Ontology Validation:** DL Query `'Trunk Keratosis'` successfully auto-classifies real detected lesions (IMG_1176, IMG_1184) via HermiT reasoning.
+
+### 🔍 Explainability Examples
+Below is an example of the model's visual explanation for an affected case that was misclassified (Confidence: 0.25), generated using Grad-CAM and LIME:
+
+![Misclassified Affected Explanation](explanation_affected_misclassified_conf0.25.png)
 
 ## ⚠️ Limitations & Future Work
 *   **Current Limitation:** Lesion type and location are currently identified manually from Grad-CAM output to feed into the ontology. 
